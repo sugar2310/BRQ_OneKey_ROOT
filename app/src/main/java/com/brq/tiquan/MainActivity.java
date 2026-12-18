@@ -729,7 +729,8 @@ public class MainActivity extends Activity {
             @Override public void run() {
                 PrivShell.Result pre = PrivShell.run(Actions.PREP, 20000L);
                 logResult(pre, "[prep] ");
-                PrivShell.Result r = PrivShell.run(Actions.SOFTREBOOT, 45000L)   // 留时间给 Magisk 超级用户弹窗;
+                // 留时间给 Magisk 超级用户弹窗
+                PrivShell.Result r = PrivShell.run(Actions.SOFTREBOOT, 45000L);
                 logResult(r, "[soft] ");
                 boolean ok = softSent(r);
                 if (!ok) {
