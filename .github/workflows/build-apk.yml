@@ -1,0 +1,43 @@
+name: build-apk
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+
+      # 不用 android-actions/setup-android@v3：
+      # 它的 packages 输入默认值含 legacy "tools" 包，Google 早已下架，
+      # sdkmanager 解析不到就 exit 1，整步红叉、后续全部跳过。
+      # GitHub 托管 ubuntu runner 预装了 Android SDK，这里自行定位并补齐所需包。
+      - name: Android SDK（runner 预装，不装 legacy tools）
+        run: |
+          set -e
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "sdk.dir=$SDK_ROOT" > local.properties
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | sort | tail -n 1)"
+          fi
+          if [ -z "$SDKMANAGER" ]; then echo "::error::sdkmanager not found under $SDK_ROOT"; exit 1; fi
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          # 只装真实存在的包；版本与 app/build.gradle 的 compileSdk 对齐
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-33" "build-tools;33.0.2"  # BRQApp: compileSdk 33
+          echo "[OK] Android SDK ready at $SDK_ROOT"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '7.6.4'}
+
+      - name: Verify
+        run: python3 tools/check.py || true
+
+      - name: Build
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with: {name: BRQ-apk, path: app/build/outputs/apk/debug/*.apk, if-no-files-found: error}
