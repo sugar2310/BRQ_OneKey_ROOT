@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#070B14</color>
+    <color name="card">#0D1424</color>
+    <color name="line">#1A2438</color>
+    <color name="txt_main">#E8EEF8</color>
+    <color name="txt_dim">#7A869E</color>
+    <color name="txt_log">#A8B4C8</color>
+    <color name="wait">#F5B301</color>
+    <color name="wait_dim">#3A2E08</color>
+    <color name="ok">#22E07A</color>
+    <color name="ok_dim">#0E3A24</color>
+    <color name="blue">#2DD4F6</color>
+    <color name="warn">#F0B83C</color>
+    <color name="on_primary">#04120B</color>
+    <!-- accent_cur 由代码按状态切换，这里给默认(待命黄) -->
+    <color name="accent_cur">@color/wait</color>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 启动器前景：金色仪表环（开口朝下，同 GaugeView 的 138°/264°）+ 中心星标
+     全部落在 108dp viewport 的自适应图标安全区（中心 66dp，21~87）内 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 仪表环：半径 26，起 138° 终 42°，大弧顺时针 = 264° 开口朝下 -->
+    <path android:fillColor="#00000000"
+          android:strokeColor="#F5B301"
+          android:strokeWidth="4.5"
+          android:strokeLineCap="round"
+          android:pathData="M34.68,71.40 A26,26 0 1,1 73.32,71.40" />
+    <!-- 中心五角星 -->
+    <path android:fillColor="#F5B301"
+          android:pathData="M54,42 L56.94,49.95 L65.41,50.29 L58.76,55.55 L61.05,63.71 L54,59 L46.95,63.71 L49.24,55.55 L42.59,50.29 L51.06,49.95 Z" />
+</vector>

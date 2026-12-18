@@ -1,0 +1,50 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.brq.tiquan'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.brq.tiquan"
+        minSdk 24
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // 内置 APK 已是 zip，避免 aapt 二次压缩（省体积 + 保证读取速度）
+    aaptOptions {
+        noCompress 'apk'
+    }
+
+    lintOptions {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    // Shizuku api/provider 自带 AIDL，不需要我们再写
+    buildFeatures {
+        aidl true
+    }
+}
+
+dependencies {
+    // Shizuku 主通道：provider 负责把 binder 注入本进程，api 负责调用
+    api 'dev.rikka.shizuku:api:13.1.5'
+    api 'dev.rikka.shizuku:provider:13.1.5'
+}

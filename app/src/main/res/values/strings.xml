@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BRQ一键提权</string>
+    <string name="title_need_shizuku">待连接</string>
+    <string name="auth_need_shizuku">请先连接 Shizuku</string>
+    <string name="auth_channel_fail">Shizuku 已授权 · 检测失败</string>
+    <string name="root_sub_need_shizuku">等待特权通道</string>
+    <string name="btn_recheck">重新检测</string>
+    <string name="tip_connect_first">请先启动并连接 Shizuku 服务，再点右上角授权</string>
+    <string name="tip_grant_first">Shizuku 已连接，请点右上角「获取 Shizuku 授权」</string>
+    <string name="tip_channel_ready">特权通道已就绪，开始检测 ROOT 状态</string>
+    <string name="tip_channel_fail">特权通道检测失败，请检查 Shizuku 后重试</string>
+    <string name="tip_start_service">请先启动 Shizuku 服务，再获取授权</string>
+    <string name="title_wait">待命中</string>
+    <string name="title_done">提权成功</string>
+    <string name="title_run">提权中</string>
+    <string name="auth_wait">Shizuku 已授权 · 待提权</string>
+    <string name="auth_done">Shizuku · 已授权 · Magisk live</string>
+    <string name="auth_none">Shizuku 未连接</string>
+    <string name="auth_conn_no">Shizuku 已连接 · 未授权</string>
+
+    <string name="runs_0">本地启动 0 次</string>
+    <string name="runs_fmt">本地启动 %d 次</string>
+    <string name="card_device">设备信息</string>
+    <string name="card_root">ROOT 状态</string>
+    <string name="root_none">未检测</string>
+    <string name="root_ok">Magisk</string>
+    <string name="root_sub_wait">Kernel · 未提权</string>
+    <string name="root_sub_ok">已检测到 · live</string>
+    <string name="console">CONSOLE</string>
+    <string name="console_title">CONSOLE</string>
+    <string name="clear">清空</string>
+    <string name="btn_auth">获取 Shizuku 授权</string>
+    <string name="btn_run">一键提权</string>
+    <string name="btn_run_ing">提权执行中…</string>
+    <string name="btn_open">打开管理器</string>
+    <string name="btn_soft">软重启</string>
+    <string name="auth_root_no_manager">Shizuku · 已授权 · 已 root</string>
+    <string name="root_ok_title">已 root</string>
+    <string name="root_sub_no_mgr">管理器未安装</string>
+    <string name="tip_need_manager">待安装管理器</string>
+    <string name="tip_long_press_3s">长按3秒软重启</string>
+    <string name="tip_long_start">按住 3 秒不放将执行软重启</string>
+    <string name="tip_long_done">3 秒已到，正在下发软重启</string>
+    <string name="tip_soft_wait">先安装管理器，装好后再长按软重启加载 Magisk</string>
+    <string name="btn_install">安装管理器</string>
+    <string name="btn_copy">复制日志</string>
+    <string name="copied">日志已复制到剪贴板</string>
+    <string name="root_sub_no_manager">管理器未安装</string>
+    <string name="title_no_manager">已 root · 待装管理器</string>
+
+    <string name="hint_soft">长按「软重启」可重置 zygote 并重新加载 Magisk</string>
+    <string name="na">—</string>
+    <string name="msg_soft_title">软重启加载 Magisk</string>
+    <string name="msg_soft_body">将重启 zygote（黑屏 1~3 分钟）。装有框架类模块时有卡开机风险，建议先备份。继续？</string>
+    <string name="msg_ok">指令已下发</string>
+    <string name="app_name_short">BRQ一键提权</string>
+    <string name="cd_auth">获取 Shizuku 授权</string>
+    <string name="auth_hint">授权后可免 root 执行提权脚本</string>
+    <string name="stage_wait">待命中</string>
+    <string name="ready">READY</string>
+    <string name="done_en">DONE</string>
+    <string name="standby">待命</string>
+    <string name="complete">完成</string>
+    <string name="label_model">型号 · </string>
+    <string name="label_kernel">内核 · </string>
+    <string name="label_android">系统 · </string>
+    <string name="label_selinux">SELinux </string>
+    <string name="selinux_fmt">SELinux · %1$s</string>
+    <string name="root_sub_ok2">已启用 · 本款</string>
+    <string name="tip_reboot">长按 3 秒软重启 = 重新加载 Magisk</string>
+    <string name="action_run">一键提权</string>
+    <string name="action_reboot">软重启</string>
+    <string name="boot_fmt">本地启动 %d 次</string>
+    <string name="boot_count">本地启动 0 次</string>
+</resources>
